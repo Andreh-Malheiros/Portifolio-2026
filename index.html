@@ -1,747 +1,358 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Andreh Malheiros | Desenvolvimento Web, E-commerce e Sistemas</title>
-    <meta name="description" content="Andreh Malheiros: tecnologia aplicada a operações reais e negócios digitais. Desenvolvimento web, e-commerce em Shopify, landing pages e implantação de sistemas RFID em Belo Horizonte.">
-    <meta name="author" content="Andreh Malheiros">
-    <meta name="robots" content="index, follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andreh Malheiros | Tecnologia aplicada a operações reais e negócios digitais</title>
+<meta name="description" content="Andreh Malheiros: tecnologia aplicada a operações reais e negócios digitais. Desenvolvimento web, e-commerce em Shopify, landing pages e implantação de sistemas RFID em Belo Horizonte.">
+<meta name="author" content="Andreh Malheiros">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0A1020">
+<link rel="canonical" href="https://odevmalheiros.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://odevmalheiros.vercel.app/">
+<meta property="og:title" content="Andreh Malheiros | Tecnologia aplicada a operações reais e negócios digitais">
+<meta property="og:description" content="Desenvolvimento web, e-commerce em Shopify, landing pages e implantação de sistemas RFID.">
+<meta property="og:image" content="https://odevmalheiros.vercel.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://odevmalheiros.vercel.app/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{
+  --ink:#0A1020; --ink-2:#111A2E; --line:#1E2A44; --text:#E8ECF4; --muted:#8C97AD; --signal:#4D7CFF; --signal-soft:#8AA9FF;
+  --r-lg:22px; --r-sm:10px; --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--ink);color:var(--text);font-family:'Inter Tight',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--signal);color:#fff}
+:focus-visible{outline:2px solid var(--signal-soft);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+section{padding:120px 0}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-.025em;font-weight:600;max-width:18ch}
+.lede{color:var(--muted);font-size:1.125rem;max-width:60ch}
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://odevmalheiros.vercel.app/">
-    <meta property="og:title" content="Andreh Malheiros | Desenvolvimento Web, E-commerce e Sistemas">
-    <meta property="og:description" content="Desenvolvimento web, e-commerce, Shopify, landing pages, sistemas, testes e implantação de tecnologia em projetos reais.">
-    <meta property="og:image" content="https://odevmalheiros.vercel.app/og-image.jpg">
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-photo{position:absolute;inset:0;z-index:-2;background:url('background.png') right center/cover no-repeat}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(10,16,32,.92) 34%,rgba(10,16,32,.35) 62%,rgba(10,16,32,.15) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 22%)}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(138,169,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(138,169,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 70%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 70%)}
+.hero .wrap{position:relative}
+.hero-name{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:.95rem;margin-bottom:28px}
+.status{width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 4px rgba(61,220,151,.15)}
+.hero h1{font-size:clamp(2.5rem,6.2vw,5.4rem);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:13ch;position:relative}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line span{display:block}
+.hero p{margin-top:28px;font-size:1.2rem;color:#B9C2D4;max-width:46ch}
+.actions{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:500;font-size:1rem;font-family:inherit;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn-primary{background:var(--text);color:var(--ink)}
+.btn-primary:hover{background:#fff;transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--signal-soft)}
 
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://odevmalheiros.vercel.app/">
-    <meta property="twitter:title" content="Andreh Malheiros | Desenvolvimento Web, E-commerce e Sistemas">
-    <meta property="twitter:description" content="Desenvolvimento web, e-commerce, Shopify, landing pages, sistemas, testes e implantação de tecnologia em projetos reais.">
-    <meta property="twitter:image" content="https://odevmalheiros.vercel.app/og-image.jpg">
+.scan{position:absolute;left:-28px;right:-28px;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--signal) 20%,var(--signal-soft) 50%,var(--signal) 80%,transparent);box-shadow:0 0 24px 4px rgba(77,124,255,.55);opacity:0;pointer-events:none}
+.js .hero h1 .line span{transform:translateY(105%)}
+.js .hero-name,.js .hero p,.js .actions{opacity:0;transform:translateY(14px)}
+.ready .hero h1 .line span{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ready .hero h1 .line:nth-child(2) span{transition-delay:.12s}
+.ready .hero h1 .line:nth-child(3) span{transition-delay:.24s}
+.ready .hero-name,.ready .hero p,.ready .actions{opacity:1;transform:none;transition:opacity .8s ease .55s,transform .8s ease .55s}
+.ready .hero-name{transition-delay:.1s}
+.ready .actions{transition-delay:.7s}
+.ready .scan{animation:scan 1.6s cubic-bezier(.45,0,.2,1) .15s 1 forwards}
+@keyframes scan{0%{top:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+.about-text p{color:#B9C2D4;font-size:1.15rem;margin-top:24px;max-width:58ch}
+.about-text p strong{color:var(--text);font-weight:600}
+.process{list-style:none;border-top:1px solid var(--line);counter-reset:step}
+.process li{counter-increment:step;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.process li::before{content:counter(step);font-size:.9rem;color:var(--signal-soft);font-weight:600;padding-top:3px}
+.process h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+.process p{color:var(--muted);font-size:1rem;margin-top:4px}
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#050505',
-                        surface: '#0F0F0F',
-                        border: '#1F1F1F',
-                        primary: '#FFFFFF',
-                        secondary: '#A1A1AA',
-                        accent: '#1D4ED8'
-                    },
-                    fontFamily: {
-                        poppins: ['Poppins', 'sans-serif'],
-                    },
-                    lineHeight: {
-                        'body': '1.6',
-                    }
-                }
-            }
-        }
-    </script>
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:56px}
+.work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.project{grid-column:span 2;display:flex;flex-direction:column;border-radius:var(--r-lg);background:var(--ink-2);border:1px solid var(--line);overflow:hidden;transition:border-color .3s}
+.project:hover{border-color:#34477A}
+.project.feature{grid-column:span 4;grid-row:span 2}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0D1426}
+.feature .shot{aspect-ratio:auto;flex:1;min-height:340px}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.project:hover .shot img{transform:scale(1.03)}
+.info{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}
+.info-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.info h3{font-size:1.3rem;font-weight:600;letter-spacing:-.015em}
+.feature .info h3{font-size:1.7rem}
+.kind{color:var(--signal-soft);font-size:.9rem}
+.info p{color:var(--muted);font-size:.98rem;max-width:56ch}
+.visit{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:.95rem;font-weight:500;margin-top:6px}
+.visit i{transition:transform .25s}
+.project:hover .visit i{transform:translate(3px,-3px)}
 
-    <style>
-        /* Base & Resets */
-        body {
-            background-color: #050505;
-            color: #FFFFFF;
-            font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
-            cursor: none;
-        }
+.exp{margin-top:56px;border-top:1px solid var(--line)}
+.exp-row{display:grid;grid-template-columns:220px 1.1fr 1.6fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
+.exp-when{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.exp-row.now .exp-when{color:var(--signal-soft)}
+.exp-role h3{font-size:1.2rem;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.exp-role span{color:var(--muted);font-size:.95rem}
+.exp-row p{color:#B9C2D4;font-size:1rem}
 
-        input, textarea { cursor: text !important; }
-        ::selection { background-color: #1D4ED8; color: #FFFFFF; }
+.skills{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.skill{padding:32px 28px;border-right:1px solid var(--line)}
+.skill:last-child{border-right:0}
+.skill i{font-size:1.7rem;color:var(--signal-soft)}
+.skill h3{font-size:1.1rem;font-weight:600;margin:16px 0 14px}
+.skill ul{list-style:none;color:var(--muted);font-size:.98rem;display:grid;gap:6px}
 
-        /* Hardware Acceleration & Performance Optimization */
-        .reveal, .hero-elem, .timeline-item, .skill-circle, .floating-icon, .bg-image, .bg-overlay, nav {
-            will-change: transform, opacity;
-        }
-        
-        .spring-transition {
-            transition: transform 0.4s cubic-bezier(0.25, 1.2, 0.5, 1), 
-                        width 0.4s cubic-bezier(0.25, 1.2, 0.5, 1), 
-                        background-color 0.2s ease;
-            will-change: transform, width;
-        }
+.contact{padding-bottom:140px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact h2{font-size:clamp(2.3rem,5vw,4rem);max-width:12ch}
+.channels{margin-top:40px;display:grid}
+.channel{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:1.1rem;transition:color .2s}
+.channel:hover{color:var(--signal-soft)}
+.channel i{font-size:1.5rem;color:var(--muted)}
+.channel small{display:block;color:var(--muted);font-size:.85rem}
+.addr{word-break:break-all}
+form{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;display:grid;gap:20px}
+label{display:block;font-size:.92rem;color:var(--muted);margin-bottom:8px}
+input,textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px;color:var(--text);font:inherit;font-size:1rem;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--signal)}
+textarea{resize:vertical;min-height:140px}
+form .btn{justify-content:center;border:0;cursor:pointer;width:100%}
+form .btn:disabled{opacity:.6;cursor:wait}
+#form-feedback{font-size:.95rem;text-align:center;min-height:1.4em}
+#form-feedback.ok{color:#3DDC97}#form-feedback.err{color:#FF7A7A}
+footer{border-top:1px solid var(--line);padding:32px 0 120px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #1F1F1F; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #1D4ED8; box-shadow: 0 0 10px #1D4ED8; }
+.nav-shell{position:fixed;left:0;right:0;bottom:22px;z-index:50;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.nav{pointer-events:auto;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(17,26,46,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.4);max-width:100%}
+.nav a{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;color:var(--muted);font-size:.95rem;font-weight:500;transition:color .2s,background .2s}
+.nav a i{font-size:1.15rem}
+.nav a:hover{color:var(--text)}
+.nav a.active{color:var(--text);background:rgba(77,124,255,.18)}
 
-        /* Custom Cursor */
-        .cursor-follower {
-            position: fixed; top: 0; left: 0; width: 20px; height: 20px;
-            background-color: #1D4ED8; box-shadow: 0 0 15px rgba(29, 78, 216, 0.4); 
-            border-radius: 50%; pointer-events: none; z-index: 9999;
-            transform: translate(-50%, -50%);
-            transition: width 0.3s, height 0.3s, background-color 0.3s, box-shadow 0.3s;
-            mix-blend-mode: difference;
-        }
-        .cursor-active {
-            width: 50px; height: 50px; background-color: #FFFFFF;
-            box-shadow: 0 0 30px rgba(29, 78, 216, 0.6);
-        }
-
-        /* SHIMMER BUTTON */
-        .btn-shimmer {
-            position: relative; display: inline-flex; align-items: center; justify-content: center;
-            border-radius: 100px; background: #000000; overflow: hidden;
-            font-family: 'Poppins', sans-serif; font-weight: 500; color: #FFFFFF;
-            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.05), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out; cursor: none; z-index: 1;
-            transform: translateZ(0); will-change: transform, box-shadow;
-            isolation: isolate; clip-path: inset(0 round 100px);
-        }
-        .btn-shimmer.btn-lg { height: 56px; min-width: 112px; padding: 0 32px; }
-        .btn-shimmer.btn-sm { height: 40px; padding: 0 20px; }
-        .btn-shimmer:hover:not(:disabled) {
-            transform: scale(1.05);
-            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.15), 0 4px 20px rgba(29, 78, 216, 0.4);
-        }
-        .btn-shimmer:disabled { opacity: 0.7; cursor: not-allowed; }
-
-        .btn-shimmer .shimmer-bg {
-            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: conic-gradient(from 0deg, transparent 70%, rgba(59, 130, 246, 0.8) 100%);
-            animation: shimmer-spin 3s linear infinite; z-index: -2;
-            will-change: transform; transition: background 0.4s ease-in-out;
-        }
-        .btn-shimmer:hover:not(:disabled) .shimmer-bg {
-            background: conic-gradient(from 0deg, transparent 50%, rgba(29, 78, 216, 1) 100%);
-        }
-        .btn-shimmer::after {
-            content: ''; position: absolute; inset: 2px;
-            background: #000000; border-radius: 100px; z-index: -1;
-        }
-        .btn-shimmer::before {
-            content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 0%;
-            background-color: #1D4ED8; transition: width 0.4s ease-in-out;
-            z-index: 0; border-radius: 100px;
-        }
-        .btn-shimmer:hover:not(:disabled)::before { width: 100%; }
-        .btn-shimmer .btn-text {
-            position: relative; z-index: 10; display: flex; align-items: center; gap: 0.5rem;
-            color: #FFFFFF; white-space: nowrap; transition: transform 0.4s ease-in-out, color 0.4s ease-in-out;
-        }
-        .btn-shimmer:hover:not(:disabled) .btn-text { color: #FFFFFF; }
-
-        @keyframes shimmer-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        .text-outline { color: transparent; -webkit-text-stroke: 2px #1D4ED8; }
-        .neon-text { text-shadow: 0 0 10px rgba(29, 78, 216, 0.4), 0 0 20px rgba(29, 78, 216, 0.2); }
-        
-        /* Fixed Background */
-        .fixed-bg-container {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -1; overflow: hidden;
-        }
-        .bg-image {
-            width: 100%; height: 100%; object-fit: cover; object-position: center;
-            background-color: #050505; background-image: url('background.png'); 
-            background-size: cover; background-position: center; transform-origin: center;
-        }
-        .bg-overlay {
-            position: absolute; inset: 0; background: rgba(5, 5, 5, 0); backdrop-filter: blur(0px);
-        }
-
-        /* Timeline Styles */
-        .timeline-line-container { width: 2px; background-color: #1F1F1F; position: relative; }
-        .timeline-progress {
-            position: absolute; top: 0; left: 0; width: 100%;
-            background-color: #1D4ED8; box-shadow: 0 0 10px #1D4ED8; height: 0%; 
-        }
-        .timeline-dot {
-            width: 12px; height: 12px; background-color: #050505; border: 2px solid #1D4ED8;
-            box-shadow: 0 0 8px rgba(29, 78, 216, 0.6); border-radius: 50%;
-            position: absolute; left: -71px; z-index: 10;
-        }
-        @media (min-width: 1024px) { .timeline-dot { left: -103px; } }
-        
-        /* Media Queries */
-        @media (max-width: 1024px) { main { padding-left: 20px; padding-right: 20px; } }
-        @media (max-width: 768px) {
-            .fixed-bg-container { position: absolute; height: 100svh; }
-            .bg-image { background-size: auto 48svh; background-repeat: no-repeat; background-position: 77% 0; }
-            .bg-mobile-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,5,5,0) 0%, rgba(5,5,5,0) 28%, rgba(5,5,5,0.8) 44%, #050505 52%, #050505 100%); }
-            #home { min-height: auto; justify-content: flex-start; padding-top: 38svh; padding-bottom: 4rem; }
-            .timeline-line-container { width: 1px; }
-            .btn-shimmer.btn-lg { height: 50px; min-width: 100%; }
-        }
-        @media (max-width: 480px) {
-            .timeline-item { padding-bottom: 2rem; }
-            .text-4xl, h1 { font-size: 2.1rem !important; line-height: 1.12; }
-        }
-    </style>
+@media (max-width:1024px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .project{grid-column:span 1}
+  .project.feature{grid-column:span 2;grid-row:auto}
+  .feature .shot{aspect-ratio:16/9;min-height:0}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .skill:nth-child(2){border-right:0}
+  .skill:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .exp-row{grid-template-columns:180px 1fr;gap:12px 32px}
+  .exp-row p{grid-column:2}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  section{padding:88px 0}
+  .wrap{padding:0 20px}
+  .hero{align-items:flex-end;padding:44svh 0 112px}
+  .hero-photo{background-size:auto 54svh;background-position:78% 0;background-color:var(--ink)}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(10,16,32,0) 0%,rgba(10,16,32,0) 32%,rgba(10,16,32,.85) 46%,var(--ink) 54%)}
+  .hero-grid{display:none}
+  .hero-name{margin-bottom:18px}
+  .hero p{font-size:1.05rem;margin-top:20px}
+  .actions{margin-top:28px}
+  .btn{flex:1;justify-content:center}
+  .work-head{flex-direction:column;align-items:start;margin-bottom:36px}
+  .work-grid{grid-template-columns:1fr}
+  .project.feature{grid-column:span 1}
+  .skills{grid-template-columns:1fr}
+  .skill{border-right:0;border-bottom:1px solid var(--line)}
+  .skill:nth-child(2){border-bottom:1px solid var(--line)}
+  .skill:last-child{border-bottom:0}
+  .exp-row{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .exp-row p{grid-column:auto}
+  form{padding:22px}
+  .nav a{padding:11px 15px}
+  .nav a span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .hero h1 .line span,.js .hero-name,.js .hero p,.js .actions{transform:none;opacity:1}
+}
+</style>
 </head>
-<body class="antialiased font-poppins text-primary leading-body">
+<body>
+<script>document.documentElement.classList.add('js')</script>
 
-    <div class="cursor-follower" id="cursor"></div>
-
-    <div class="fixed-bg-container">
-        <div class="bg-image" id="bg-image"></div>
-        <div class="bg-overlay" id="bg-overlay"></div>
-        <div class="bg-mobile-fade md:hidden"></div>
+<header class="hero" id="inicio">
+  <div class="hero-photo" role="img" aria-label="Retrato de Andreh Malheiros"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-name"><span class="status" aria-hidden="true"></span>Andreh Malheiros, Belo Horizonte</div>
+    <h1>
+      <span class="line"><span>Tecnologia aplicada</span></span>
+      <span class="line"><span>a operações reais e</span></span>
+      <span class="line"><span>negócios digitais.</span></span>
+      <span class="scan" aria-hidden="true"></span>
+    </h1>
+    <p>Desenvolvo sites, landing pages e lojas Shopify, e atuo na implantação de sistemas RFID em ambiente operacional.</p>
+    <div class="actions">
+      <a href="#trabalhos" class="btn btn-primary">Ver trabalhos <i class="ph-bold ph-arrow-down"></i></a>
+      <a href="#contato" class="btn btn-ghost">Falar comigo</a>
     </div>
+  </div>
+</header>
 
-    <nav class="fixed bottom-6 md:bottom-10 left-1/2 transform -translate-x-1/2 z-50 interactive-el font-poppins w-max max-w-[95vw]">
-        <div class="relative flex items-center justify-center gap-1 sm:gap-2 md:gap-3 bg-surface/50 border border-border backdrop-blur-md py-1 px-1 rounded-full shadow-2xl" id="nav-container">
-            <div id="lamp" class="absolute top-1 bottom-1 bg-accent/10 rounded-full -z-10 spring-transition" style="left: 4px; width: 0px;">
-                <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-8 h-1 bg-accent rounded-t-full">
-                    <div class="absolute w-12 h-6 bg-accent/30 rounded-full blur-md -top-2 -left-2"></div>
-                    <div class="absolute w-8 h-6 bg-accent/30 rounded-full blur-md -top-1"></div>
-                    <div class="absolute w-4 h-4 bg-accent/30 rounded-full blur-sm top-0 left-2"></div>
-                </div>
-            </div>
-            <a href="#home" class="nav-item relative cursor-pointer text-sm font-medium px-3 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-full transition-colors text-secondary hover:text-accent flex items-center gap-2">
-                <i class="ph ph-house text-primary sm:text-lg"></i> <span class="hidden md:inline">Início</span>
-            </a>
-            <a href="#about" class="nav-item relative cursor-pointer text-sm font-medium px-3 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-full transition-colors text-secondary hover:text-accent flex items-center gap-2">
-                <i class="ph ph-user text-primary sm:text-lg"></i> <span class="hidden md:inline">Sobre</span>
-            </a>
-            <a href="#experience" class="nav-item relative cursor-pointer text-sm font-medium px-3 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-full transition-colors text-secondary hover:text-accent flex items-center gap-2">
-                <i class="ph ph-briefcase text-primary sm:text-lg"></i> <span class="hidden md:inline">Experiência</span>
-            </a>
-            <a href="#projects" class="nav-item relative cursor-pointer text-sm font-medium px-3 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-full transition-colors text-secondary hover:text-accent flex items-center gap-2">
-                <i class="ph ph-code text-primary sm:text-lg"></i> <span class="hidden md:inline">Projetos</span>
-            </a>
-            <a href="#contact" class="nav-item relative cursor-pointer text-sm font-medium px-3 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-full transition-colors text-secondary hover:text-accent flex items-center gap-2">
-                <i class="ph ph-envelope text-primary sm:text-lg"></i> <span class="hidden md:inline">Contato</span>
-            </a>
+<main>
+  <section id="sobre">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <h2>Tecnologia só gera valor quando funciona fora do ambiente ideal.</h2>
+        <p>Trabalho entre dois mundos. Na <strong>Multifiber</strong>, implanto soluções RFID de rastreabilidade em operações reais: testo equipamentos, valido fluxos, visito clientes e treino operadores.</p>
+        <p>Em paralelo, desenvolvo <strong>sites e e-commerce</strong> para marcas que precisam vender e se comunicar melhor, como a operação técnica contínua da loja da <strong>AMMIS Moda</strong> em Shopify.</p>
+      </div>
+      <ol class="process" aria-label="Como eu trabalho">
+        <li><div><h3>Entender o problema</h3><p>Antes de escolher a tecnologia, entendo a rotina, o cliente e o que precisa mudar.</p></div></li>
+        <li><div><h3>Construir o que funciona</h3><p>Soluções pensadas para o uso real, não só para a apresentação.</p></div></li>
+        <li><div><h3>Entregar com qualidade</h3><p>Uso inteligência artificial para investigar, desenvolver e revisar com mais rigor.</p></div></li>
+        <li><div><h3>Acompanhar depois</h3><p>Sigo de perto o resultado após a entrega e ajusto o que for preciso.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="trabalhos">
+    <div class="wrap">
+      <div class="work-head">
+        <h2>Trabalhos publicados</h2>
+        <p class="lede">Projetos no ar, para marcas de moda, comércio local e serviços em Belo Horizonte.</p>
+      </div>
+      <div class="work-grid">
+        <a class="project feature" href="https://ammismoda.com.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/ammis.jpg" alt="Página inicial da loja AMMIS Moda" loading="lazy"></div>
+          <div class="info">
+            <div class="info-top"><h3>AMMIS Moda</h3><span class="kind">E-commerce em Shopify</span></div>
+            <p>Operação técnica contínua da loja de moda feminina: evolução do tema, checkout externo, campanhas comerciais e regras de desconto, frete e estoque.</p>
+            <span class="visit">Visitar loja <i class="ph-bold ph-arrow-up-right"></i></span>
+          </div>
+        </a>
+        <a class="project" href="https://www.tyylibrand.com.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/tyyli.jpg" alt="Página inicial do site Tyyli Atelier" loading="lazy"></div>
+          <div class="info"><div class="info-top"><h3>Tyyli Atelier</h3><span class="kind">Site institucional</span></div><p>Moda sob medida, com linguagem editorial alinhada ao posicionamento de luxo.</p></div>
+        </a>
+        <a class="project" href="https://bhcarimbos.com.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/bhcarimbos.jpg" alt="Página inicial do site BH Carimbos" loading="lazy"></div>
+          <div class="info"><div class="info-top"><h3>BH Carimbos</h3><span class="kind">Site comercial</span></div><p>Mais de 30 páginas, catálogo, SEO e pedidos pelo WhatsApp.</p></div>
+        </a>
+        <a class="project" href="https://noaroficial.com.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/noar.jpg" alt="Página inicial da loja NOAR Oficial" loading="lazy"></div>
+          <div class="info"><div class="info-top"><h3>NOAR Oficial</h3><span class="kind">Shopify e landing page</span></div><p>Loja e página de apresentação para marca de camisetas premium.</p></div>
+        </a>
+        <a class="project" href="https://www.amftv.com.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/amftv.jpg" alt="Página inicial do site AM FTV" loading="lazy"></div>
+          <div class="info"><div class="info-top"><h3>AM FTV</h3><span class="kind">Landing page</span></div><p>Centro de futevôlei, com foco em captar novos alunos.</p></div>
+        </a>
+        <a class="project" href="https://www.pqueninos.com.br/" target="_blank" rel="noopener">
+          <div class="shot"><img src="img/pqueninos.jpg" alt="Página inicial do catálogo Pqueninos Lembranças" loading="lazy"></div>
+          <div class="info"><div class="info-top"><h3>Pqueninos</h3><span class="kind">Catálogo digital</span></div><p>Catálogo integrado ao WhatsApp e presença no Google.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <h2>Experiência</h2>
+      <div class="exp">
+        <div class="exp-row now"><div class="exp-when">Jan/2026 até hoje</div><div class="exp-role"><h3>Auxiliar Técnico de Sistemas</h3><span>MultiFiber, projetos RFID</span></div><p>Implantação de soluções RFID para rastreabilidade: testes de equipamentos, validação de fluxos, visitas técnicas, treinamento de operadores e documentação.</p></div>
+        <div class="exp-row now"><div class="exp-when">Mar/2026 até hoje</div><div class="exp-role"><h3>Desenvolvedor de E-commerce</h3><span>AMMIS Moda, autônomo</span></div><p>Operação técnica da loja em Shopify: tema, checkout externo, campanhas e regras de desconto, frete e estoque.</p></div>
+        <div class="exp-row now"><div class="exp-when">Abr/2026 até hoje</div><div class="exp-role"><h3>Desenvolvedor Web</h3><span>Projetos independentes</span></div><p>Sites institucionais, landing pages, lojas Shopify e presença digital para marcas e negócios locais.</p></div>
+        <div class="exp-row"><div class="exp-when">Ago/2025 a Jan/2026</div><div class="exp-role"><h3>Estagiário em Projetos RFID</h3><span>MultiFiber</span></div><p>Montagem e testes de bancada de dispositivos, atualização de firmware (USB, UART e OTA) e controle de qualidade.</p></div>
+        <div class="exp-row"><div class="exp-when">2023 a 2025</div><div class="exp-role"><h3>Técnico em Informática</h3><span>Colégio COTEMIG, formação</span></div><p>Ensino médio técnico com ênfase em desenvolvimento mobile, lógica de programação e banco de dados.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="competencias">
+    <div class="wrap">
+      <h2>O que eu faço</h2>
+      <div class="skills">
+        <div class="skill"><i class="ph ph-browser"></i><h3>Desenvolvimento web</h3><ul><li>HTML, CSS e JavaScript</li><li>React e Next.js</li><li>Animações com GSAP</li><li>Deploy na Vercel</li></ul></div>
+        <div class="skill"><i class="ph ph-shopping-bag"></i><h3>E-commerce</h3><ul><li>Shopify e Liquid</li><li>Checkout e integrações</li><li>Campanhas e descontos</li><li>Landing pages</li></ul></div>
+        <div class="skill"><i class="ph ph-broadcast"></i><h3>Sistemas e RFID</h3><ul><li>Implantação em operação</li><li>Rastreabilidade</li><li>Testes de equipamentos</li><li>Treinamento e documentação</li></ul></div>
+        <div class="skill"><i class="ph ph-magnifying-glass"></i><h3>Presença digital</h3><ul><li>SEO e Search Console</li><li>Perfil da Empresa no Google</li><li>Visibilidade em buscas com IA</li><li>IA aplicada ao desenvolvimento</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Vamos tirar o seu projeto do papel.</h2>
+        <p class="lede" style="margin-top:20px">Site, loja virtual ou presença digital. Ou só uma conversa sobre tecnologia aplicada.</p>
+        <div class="channels">
+          <a class="channel" href="https://wa.me/5531999656778" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i><span><small>WhatsApp</small>(31) 99965-6778</span></a>
+          <a class="channel" href="mailto:andrehmalheirostiberio@gmail.com"><i class="ph ph-envelope-simple"></i><span><small>E-mail</small><span class="addr">andrehmalheirostiberio@gmail.com</span></span></a>
+          <a class="channel" href="https://www.linkedin.com/in/andreh-malheiros/" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo"></i><span><small>LinkedIn</small>/in/andreh-malheiros</span></a>
         </div>
-    </nav>
+      </div>
+      <form id="contact-form" novalidate>
+        <div><label for="name">Nome</label><input id="name" name="name" autocomplete="name" required></div>
+        <div><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="message">Sobre o projeto</label><textarea id="message" name="message" required placeholder="Conte o que você precisa"></textarea></div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Enviar mensagem</button>
+        <div id="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
 
-    <main class="relative z-10 w-full max-w-[1720px] mx-auto px-6 md:px-12 lg:px-16 xl:px-24">
-        
-        <section id="home" class="min-h-screen flex flex-col justify-center pt-20 pb-20 relative">
-            <div class="flex flex-col lg:flex-row justify-between items-center gap-12 lg:gap-20">
-                <div class="w-full lg:w-[65%] xl:w-[60%] flex flex-col items-center text-center lg:items-start lg:text-left z-10">
-                    <div class="flex items-center gap-3 mb-4 hero-elem justify-center lg:justify-start">
-                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                        <span class="text-sm font-medium text-secondary uppercase tracking-wider">Andreh Malheiros</span>
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl md:text-[4rem] lg:text-[4.5vw] xl:text-[4.8vw] font-extrabold tracking-tight mb-6 md:mb-8 leading-[1.2] md:leading-[1.1] lg:whitespace-nowrap hero-elem">
-                        Desenvolvimento <span class="text-outline">Web.</span><br>
-                        E-commerce & <span class="text-outline">Sistemas.</span>
-                    </h1>
-                    <p class="text-base sm:text-lg md:text-xl text-secondary mb-8 md:mb-10 font-medium whitespace-normal max-w-2xl hero-elem">
-                        Tecnologia aplicada a operações reais e negócios digitais. Desenvolvo sites, landing pages e lojas Shopify, e atuo na implantação de sistemas RFID em ambiente operacional.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 hero-elem w-full sm:w-auto justify-center lg:justify-start">
-                        <a href="#projects" class="btn-shimmer btn-lg interactive-el w-full sm:w-auto">
-                            <span class="shimmer-bg"></span>
-                            <span class="btn-text">Ver Projetos <i class="ph-bold ph-arrow-down-right ml-2 text-lg"></i></span>
-                        </a>
-                        <a href="#contact" class="btn-shimmer btn-lg interactive-el w-full sm:w-auto">
-                            <span class="shimmer-bg"></span>
-                            <span class="btn-text">Contato</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="absolute inset-0 lg:relative lg:block w-full lg:w-[35%] xl:w-[40%] h-full lg:h-[600px] opacity-10 lg:opacity-100 pointer-events-none lg:pointer-events-auto -z-10 lg:z-10">
-                    <div class="absolute inset-0 w-full h-full object-cover rounded-2xl bg-transparent" id="hero-image-placeholder"></div>
-                </div>
-            </div>
-        </section>
+<footer><div class="wrap"><span>&copy; <span id="year">2026</span> Andreh Malheiros</span><span>Belo Horizonte, MG</span></div></footer>
 
-        <section id="about" class="py-20 md:py-24 border-t border-border/50">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-20">
-                <div class="lg:col-span-4 reveal">
-                    <h2 class="text-sm font-medium uppercase tracking-widest text-secondary mb-2">01. Sobre Mim</h2>
-                    <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold">Tecnologia aplicada a projetos reais</h3>
-                </div>
-                <div class="lg:col-span-8 reveal">
-                    <p class="text-lg md:text-xl lg:text-2xl text-secondary mb-8 md:mb-10 leading-relaxed">
-                        Atuo entre desenvolvimento web, e-commerce e sistemas, com foco em transformar problemas reais em entregas claras, funcionais e bem estruturadas. Minha experiência combina projetos Shopify, landing pages, testes de sistemas, implantação de soluções, documentação técnica, suporte e atuação com tecnologia RFID em ambiente operacional.
-                    </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
-                        <div class="p-6 bg-surface border border-border rounded-2xl">
-                            <i class="ph ph-terminal-window text-3xl lg:text-4xl text-accent mb-4"></i>
-                            <h4 class="font-bold mb-2">Web & E-commerce</h4>
-                            <p class="text-sm text-secondary">Desenvolvimento de sites, landing pages, lojas Shopify e experiências digitais responsivas.</p>
-                        </div>
-                        <div class="p-6 bg-surface border border-border rounded-2xl">
-                            <i class="ph ph-cpu text-3xl lg:text-4xl text-accent mb-4"></i>
-                            <h4 class="font-bold mb-2">Sistemas & Implantação</h4>
-                            <p class="text-sm text-secondary">Testes, documentação, suporte técnico, validação de fluxos e implantação em ambiente real.</p>
-                        </div>
-                        <div class="p-6 bg-surface border border-border rounded-2xl">
-                            <i class="ph ph-users text-3xl lg:text-4xl text-accent mb-4"></i>
-                            <h4 class="font-bold mb-2">IA Aplicada</h4>
-                            <p class="text-sm text-secondary">Uso de inteligência artificial como apoio para pesquisa, organização, produtividade e execução técnica.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="nav-shell">
+  <nav class="nav" aria-label="Seções">
+    <a href="#inicio" class="active"><i class="ph ph-house"></i><span>Início</span></a>
+    <a href="#sobre"><i class="ph ph-user"></i><span>Sobre</span></a>
+    <a href="#trabalhos"><i class="ph ph-squares-four"></i><span>Trabalhos</span></a>
+    <a href="#experiencia"><i class="ph ph-briefcase"></i><span>Experiência</span></a>
+    <a href="#contato"><i class="ph ph-envelope"></i><span>Contato</span></a>
+  </nav>
+</div>
 
-        <section id="experience" class="py-20 md:py-24 border-t border-border/50">
-            <div class="mb-12 md:mb-16 reveal">
-                <h2 class="text-sm font-medium uppercase tracking-widest text-secondary mb-2">02. Experiência</h2>
-                <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold">Experiência & Projetos</h3>
-            </div>
+<script>
+  const start = () => requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  setTimeout(start, 1800);
 
-            <div class="flex gap-4 md:gap-16 lg:gap-24 relative pb-10" id="timeline-wrapper">
-                <div class="hidden md:block timeline-line-container flex-shrink-0 mt-2">
-                    <div class="timeline-progress" id="timeline-progress-bar"></div>
-                </div>
-                <div class="flex-1 flex flex-col gap-10 md:gap-16">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8 lg:gap-16 relative reveal timeline-item border-b border-white/10 pb-10 md:pb-16 last:border-0 last:pb-0">
-                        <div class="hidden md:block timeline-dot top-2"></div>
-                        <div class="lg:col-span-4 xl:col-span-3">
-                            <span class="text-accent font-bold">Jan/2026 — Presente</span>
-                            <h4 class="text-lg md:text-xl font-bold mt-1">Auxiliar Técnico de Sistemas</h4>
-                            <p class="text-secondary text-sm">MultiFiber · Projetos RFID</p>
-                        </div>
-                        <div class="lg:col-span-8 xl:col-span-9">
-                            <p class="text-secondary text-base md:text-lg">Implantação de soluções RFID para rastreabilidade em ambientes operacionais: testes de equipamentos, validação de fluxos, visitas técnicas, treinamento de operadores e documentação técnica.</p>
-                        </div>
-                    </div>
+  const links = [...document.querySelectorAll('.nav a')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id === 'competencias' ? 'experiencia' : e.target.id;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['inicio','sobre','trabalhos','experiencia','competencias','contato'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8 lg:gap-16 relative reveal timeline-item border-b border-white/10 pb-10 md:pb-16 last:border-0 last:pb-0">
-                        <div class="hidden md:block timeline-dot top-2"></div>
-                        <div class="lg:col-span-4 xl:col-span-3">
-                            <span class="text-accent font-bold">Mar/2026 — Presente</span>
-                            <h4 class="text-lg md:text-xl font-bold mt-1">Desenvolvedor de E-commerce</h4>
-                            <p class="text-secondary text-sm">AMMIS Moda · Autônomo</p>
-                        </div>
-                        <div class="lg:col-span-8 xl:col-span-9">
-                            <p class="text-secondary text-base md:text-lg">Operação técnica contínua da loja virtual em Shopify: evolução do tema, checkout externo, campanhas comerciais e regras de desconto, frete e estoque.</p>
-                        </div>
-                    </div>
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8 lg:gap-16 relative reveal timeline-item border-b border-white/10 pb-10 md:pb-16 last:border-0 last:pb-0">
-                        <div class="hidden md:block timeline-dot top-2"></div>
-                        <div class="lg:col-span-4 xl:col-span-3">
-                            <span class="text-secondary font-bold">Abr/2026 — Presente</span>
-                            <h4 class="text-lg md:text-xl font-bold mt-1">Desenvolvedor Web</h4>
-                            <p class="text-secondary text-sm">Projetos independentes</p>
-                        </div>
-                        <div class="lg:col-span-8 xl:col-span-9">
-                            <p class="text-secondary text-base md:text-lg">Sites institucionais, landing pages, lojas Shopify e estruturas de presença digital para marcas e negócios locais, com foco em clareza, experiência mobile e SEO.</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8 lg:gap-16 relative reveal timeline-item border-b border-white/10 pb-10 md:pb-16 last:border-0 last:pb-0">
-                        <div class="hidden md:block timeline-dot top-2"></div>
-                        <div class="lg:col-span-4 xl:col-span-3">
-                            <span class="text-secondary font-bold">Ago/2025 — Jan/2026</span>
-                            <h4 class="text-lg md:text-xl font-bold mt-1">Estagiário em Projetos de Tecnologia RFID</h4>
-                            <p class="text-secondary text-sm">MultiFiber</p>
-                        </div>
-                        <div class="lg:col-span-8 xl:col-span-9">
-                            <p class="text-secondary text-base md:text-lg">Montagem e testes de bancada de dispositivos RFID, atualização de firmware (USB, UART e OTA), controle de qualidade e apoio à integração com a plataforma web.</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8 lg:gap-16 relative reveal timeline-item border-b border-white/10 pb-10 md:pb-16 last:border-0 last:pb-0">
-                        <div class="hidden md:block timeline-dot top-2"></div>
-                        <div class="lg:col-span-4 xl:col-span-3">
-                            <span class="text-secondary font-bold">2023 — 2025</span>
-                            <h4 class="text-lg md:text-xl font-bold mt-1">Ensino Médio Técnico em Informática</h4>
-                            <p class="text-secondary text-sm">Colégio COTEMIG · Formação</p>
-                        </div>
-                        <div class="lg:col-span-8 xl:col-span-9">
-                            <p class="text-secondary text-base md:text-lg">Formação técnica com ênfase em desenvolvimento mobile: lógica de programação, fundamentos de sistemas, banco de dados e projetos de tecnologia.</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="py-20 md:py-24 border-t border-border/50">
-            <div class="mb-12 md:mb-16 reveal flex justify-between items-end">
-                <div>
-                    <h2 class="text-sm font-medium uppercase tracking-widest text-secondary mb-2">03. Portfólio</h2>
-                    <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold">Projetos Recentes</h3>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-                <a href="https://ammismoda.com.br/" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl overflow-hidden border border-border bg-surface interactive-el reveal hover:border-accent/60 transition-colors">
-                    <div class="aspect-[16/10] overflow-hidden bg-base">
-                        <img src="img/ammis.jpg" alt="Página inicial do projeto AMMIS Moda" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h4 class="text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">AMMIS Moda</h4>
-                            <i class="ph-bold ph-arrow-up-right text-xl text-secondary group-hover:text-accent transition-colors shrink-0 mt-1"></i>
-                        </div>
-                        <p class="text-secondary text-sm leading-relaxed mb-6">Operação técnica contínua do e-commerce de moda feminina: evolução do tema, checkout externo, campanhas comerciais e regras de desconto, frete e estoque.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto"><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Shopify</span><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Liquid</span><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">E-commerce</span></div>
-                    </div>
-                </a>
-
-                <a href="https://www.tyylibrand.com.br/" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl overflow-hidden border border-border bg-surface interactive-el reveal hover:border-accent/60 transition-colors">
-                    <div class="aspect-[16/10] overflow-hidden bg-base">
-                        <img src="img/tyyli.jpg" alt="Página inicial do projeto Tyyli Atelier" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h4 class="text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">Tyyli Atelier</h4>
-                            <i class="ph-bold ph-arrow-up-right text-xl text-secondary group-hover:text-accent transition-colors shrink-0 mt-1"></i>
-                        </div>
-                        <p class="text-secondary text-sm leading-relaxed mb-6">Site institucional para ateliê de moda sob medida, com linguagem editorial e visual alinhado ao posicionamento de luxo da marca.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto"><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Site institucional</span><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Vercel</span></div>
-                    </div>
-                </a>
-
-                <a href="https://bhcarimbos.com.br/" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl overflow-hidden border border-border bg-surface interactive-el reveal hover:border-accent/60 transition-colors">
-                    <div class="aspect-[16/10] overflow-hidden bg-base">
-                        <img src="img/bhcarimbos.jpg" alt="Página inicial do projeto BH Carimbos" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h4 class="text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">BH Carimbos</h4>
-                            <i class="ph-bold ph-arrow-up-right text-xl text-secondary group-hover:text-accent transition-colors shrink-0 mt-1"></i>
-                        </div>
-                        <p class="text-secondary text-sm leading-relaxed mb-6">Site institucional e comercial com mais de 30 páginas, estrutura de catálogo, SEO e captação de pedidos pelo WhatsApp.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto"><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Site comercial</span><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">SEO</span></div>
-                    </div>
-                </a>
-
-                <a href="https://noaroficial.com.br/" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl overflow-hidden border border-border bg-surface interactive-el reveal hover:border-accent/60 transition-colors">
-                    <div class="aspect-[16/10] overflow-hidden bg-base">
-                        <img src="img/noar.jpg" alt="Página inicial do projeto NOAR Oficial" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h4 class="text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">NOAR Oficial</h4>
-                            <i class="ph-bold ph-arrow-up-right text-xl text-secondary group-hover:text-accent transition-colors shrink-0 mt-1"></i>
-                        </div>
-                        <p class="text-secondary text-sm leading-relaxed mb-6">Loja virtual em Shopify e landing page para marca de camisetas premium, com foco em apresentação da marca e conversão.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto"><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Shopify</span><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Landing Page</span></div>
-                    </div>
-                </a>
-
-                <a href="https://www.amftv.com.br/" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl overflow-hidden border border-border bg-surface interactive-el reveal hover:border-accent/60 transition-colors">
-                    <div class="aspect-[16/10] overflow-hidden bg-base">
-                        <img src="img/amftv.jpg" alt="Página inicial do projeto AM FTV" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h4 class="text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">AM FTV</h4>
-                            <i class="ph-bold ph-arrow-up-right text-xl text-secondary group-hover:text-accent transition-colors shrink-0 mt-1"></i>
-                        </div>
-                        <p class="text-secondary text-sm leading-relaxed mb-6">Landing page para centro de futevôlei em Belo Horizonte, com apresentação profissional e captação de novos alunos.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto"><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Landing Page</span></div>
-                    </div>
-                </a>
-
-                <a href="https://www.pqueninos.com.br/" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl overflow-hidden border border-border bg-surface interactive-el reveal hover:border-accent/60 transition-colors">
-                    <div class="aspect-[16/10] overflow-hidden bg-base">
-                        <img src="img/pqueninos.jpg" alt="Página inicial do projeto Pqueninos Lembranças" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-                    </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-1">
-                        <div class="flex items-start justify-between gap-4 mb-3">
-                            <h4 class="text-xl md:text-2xl font-bold group-hover:text-accent transition-colors">Pqueninos Lembranças</h4>
-                            <i class="ph-bold ph-arrow-up-right text-xl text-secondary group-hover:text-accent transition-colors shrink-0 mt-1"></i>
-                        </div>
-                        <p class="text-secondary text-sm leading-relaxed mb-6">Catálogo digital integrado ao WhatsApp e otimização da presença da marca no Google.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto"><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Catálogo digital</span><span class="text-[10px] font-medium uppercase tracking-widest px-3 py-1.5 border border-border/50 bg-base/50 text-secondary rounded-full backdrop-blur-sm">Google</span></div>
-                    </div>
-                </a>
-
-            </div>
-        </section>
-
-        <section id="skills" class="py-20 md:py-24 border-t border-border/50">
-            <div class="mb-12 md:mb-16 reveal">
-                <h2 class="text-sm font-medium uppercase tracking-widest text-secondary mb-2">04. Competências</h2>
-                <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold">Áreas de atuação</h3>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="p-6 md:p-8 bg-surface border border-border rounded-2xl reveal">
-                    <i class="ph ph-browser text-3xl text-accent mb-4"></i>
-                    <h4 class="font-bold text-lg mb-4">Desenvolvimento Web</h4>
-                    <div class="flex flex-wrap gap-2"><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">HTML</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">CSS</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">JavaScript</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">React</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Next.js</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">GSAP</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Vercel</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">GitHub</span></div>
-                </div>
-
-                <div class="p-6 md:p-8 bg-surface border border-border rounded-2xl reveal">
-                    <i class="ph ph-shopping-bag text-3xl text-accent mb-4"></i>
-                    <h4 class="font-bold text-lg mb-4">E-commerce</h4>
-                    <div class="flex flex-wrap gap-2"><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Shopify</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Liquid</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Checkout</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Campanhas e descontos</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Landing Pages</span></div>
-                </div>
-
-                <div class="p-6 md:p-8 bg-surface border border-border rounded-2xl reveal">
-                    <i class="ph ph-broadcast text-3xl text-accent mb-4"></i>
-                    <h4 class="font-bold text-lg mb-4">Sistemas & RFID</h4>
-                    <div class="flex flex-wrap gap-2"><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Implantação</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Rastreabilidade</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Testes de equipamentos</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Documentação técnica</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Treinamento de operadores</span></div>
-                </div>
-
-                <div class="p-6 md:p-8 bg-surface border border-border rounded-2xl reveal">
-                    <i class="ph ph-magnifying-glass text-3xl text-accent mb-4"></i>
-                    <h4 class="font-bold text-lg mb-4">Presença digital & IA</h4>
-                    <div class="flex flex-wrap gap-2"><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">SEO</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Google Search Console</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">Perfil da Empresa no Google</span><span class="text-sm px-3 py-1.5 border border-border bg-base/60 text-secondary rounded-full">IA aplicada ao desenvolvimento</span></div>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="contact" class="py-20 md:py-24 border-t border-border/50 pb-32 md:pb-40">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24">
-                <div class="reveal">
-                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 md:mb-8">Vamos conversar sobre <span class="text-accent">projetos</span> reais.</h2>
-                    <p class="text-secondary mb-10 md:mb-12 text-lg md:text-xl leading-relaxed">
-                        Tem um projeto de site, loja virtual ou presença digital? Ou quer trocar ideias sobre tecnologia aplicada? Fale comigo pelo canal que preferir.
-                    </p>
-                    
-                    <div class="space-y-6">
-                        <a href="mailto:andrehmalheirostiberio@gmail.com" class="flex items-center gap-4 text-xl md:text-2xl font-medium hover:text-accent transition-colors interactive-el w-fit break-all">
-                            <i class="ph ph-envelope-simple text-3xl md:text-4xl shrink-0"></i> <span class="break-all text-lg md:text-2xl">andrehmalheirostiberio@gmail.com</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/andreh-malheiros/" target="_blank" rel="noopener" class="flex items-center gap-4 text-xl md:text-2xl font-medium hover:text-accent transition-colors interactive-el w-fit">
-                            <i class="ph ph-linkedin-logo text-3xl md:text-4xl shrink-0"></i> <span>linkedin.com/in/andreh-malheiros</span>
-                        </a>
-                        <a href="https://wa.me/5531999656778" target="_blank" rel="noopener" class="flex items-center gap-4 text-xl md:text-2xl font-medium hover:text-accent transition-colors interactive-el w-fit">
-                            <i class="ph ph-whatsapp-logo text-3xl md:text-4xl shrink-0"></i> (31) 99965-6778
-                        </a>
-                    </div>
-                </div>
-
-                <div class="bg-surface p-6 md:p-10 border border-border rounded-2xl reveal relative">
-                    <form id="contact-form" class="space-y-6 md:space-y-8">
-                        <div>
-                            <label class="block text-sm font-medium text-secondary mb-2 md:mb-3" for="name">Nome</label>
-                            <input type="text" id="name" name="name" required class="w-full bg-base border border-border rounded-lg px-4 md:px-5 py-3 md:py-4 text-primary focus:outline-none focus:border-accent transition-colors" placeholder="Seu nome">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-secondary mb-2 md:mb-3" for="email">E-mail</label>
-                            <input type="email" id="email" name="email" required class="w-full bg-base border border-border rounded-lg px-4 md:px-5 py-3 md:py-4 text-primary focus:outline-none focus:border-accent transition-colors" placeholder="seu@email.com">
-                        </div>
-                        <div class="relative">
-                            <label class="block text-sm font-medium text-secondary mb-2 md:mb-3" for="message">Mensagem</label>
-                            <textarea id="message" name="message" required rows="5" class="w-full bg-base border border-border rounded-lg px-4 md:px-5 py-3 md:py-4 text-primary focus:outline-none focus:border-accent transition-colors resize-none" placeholder="Conte um pouco sobre o seu projeto..."></textarea>
-                        </div>
-                        
-                        <button type="submit" id="submit-btn" class="btn-shimmer btn-lg w-full interactive-el mt-2 md:mt-4">
-                            <span class="shimmer-bg"></span>
-                            <span class="btn-text w-full justify-center">Enviar Mensagem</span>
-                        </button>
-
-                        <div id="form-feedback" class="text-sm font-medium text-center hidden mt-4"></div>
-                    </form>
-                </div>
-            </div>
-            
-            <div class="mt-20 md:mt-32 pt-8 md:pt-10 border-t border-border flex justify-center items-center text-sm md:text-base">
-                <p class="text-center text-secondary">&copy; <span id="year">2026</span> Andreh Malheiros. Todos os direitos reservados.</p>
-            </div>
-        </section>
-
-    </main>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <script>
-        // --- GSAP CONFIGURATION ---
-        gsap.config({ force3D: true });
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Verificação estática de ambiente para evitar re-cálculos problemáticos no mobile
-        const isMobileEnv = window.innerWidth <= 768;
-        const revealY = isMobileEnv ? 30 : 50;
-
-        // Setup inicial seguro (substitui o matchMedia instável do mobile browser)
-        gsap.set(".hero-elem", { y: isMobileEnv ? 20 : 40, autoAlpha: 0 });
-        gsap.set("#hero-image-placeholder", { scale: isMobileEnv ? 1 : 0.95, rotationX: isMobileEnv ? 0 : 5, autoAlpha: 0 });
-        gsap.set("nav", { y: isMobileEnv ? 60 : 80, autoAlpha: 0 }); 
-        gsap.set('.reveal', { autoAlpha: 0, y: revealY });
-
-        // Master Timeline
-        window.addEventListener("load", () => {
-            const tlLoad = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.2 } });
-            
-            tlLoad.to(".hero-elem", { y: 0, autoAlpha: 1, stagger: 0.15 })
-            .to("#hero-image-placeholder", { scale: 1, rotationX: 0, autoAlpha: 1 }, "-=0.9")
-            .to("nav", { 
-                y: 0, autoAlpha: 1, duration: 1.5, ease: "back.out(1.2)",
-                onComplete: () => {
-                    const activeLink = document.querySelector('.nav-item.text-accent') || document.querySelector('.nav-item');
-                    if(activeLink) updateActiveState(activeLink);
-                }
-            }, "-=0.8");
-        });
-
-        // Custom Cursor Logic
-        const cursor = document.getElementById('cursor');
-        const interactives = document.querySelectorAll('.interactive-el, a, button, input, textarea');
-        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-        
-        if(!isTouchDevice) {
-            document.addEventListener('mousemove', (e) => {
-                gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1, ease: "power2.out" });
-            });
-            interactives.forEach(el => {
-                el.addEventListener('mouseenter', () => cursor.classList.add('cursor-active'));
-                el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-active'));
-            });
-            document.addEventListener('mouseleave', () => gsap.to(cursor, {opacity: 0}));
-            document.addEventListener('mouseenter', () => gsap.to(cursor, {opacity: 1}));
-        } else {
-            cursor.style.display = 'none';
-            document.body.style.cursor = 'auto';
-            interactives.forEach(el => el.style.cursor = 'pointer');
-        }
-
-        // Dynamic Background Animation
-        const bgTimeline = gsap.timeline({
-            scrollTrigger: { trigger: "body", start: "top top", end: "bottom center", scrub: 1 }
-        });
-        bgTimeline.to("#bg-image", { scale: 1.15, force3D: true, ease: "none" }, 0)
-            .to("#bg-overlay", { backgroundColor: "rgba(5, 5, 5, 0.75)", backdropFilter: "blur(15px)", ease: "none", force3D: true }, 0);
-
-        // Scroll Reveal Fluido Bidirecional
-        ScrollTrigger.batch('.reveal', {
-            start: "top 85%",
-            onEnter: batch => gsap.to(batch, { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.8, ease: "power2.out", overwrite: true }),
-            onLeaveBack: batch => gsap.to(batch, { autoAlpha: 0, y: revealY, stagger: 0.05, duration: 0.4, ease: "power1.in", overwrite: true })
-        });
-
-        // Timeline Line Animation
-        if(document.getElementById('timeline-wrapper')) {
-            gsap.to("#timeline-progress-bar", {
-                height: "100%", ease: "none", force3D: true,
-                scrollTrigger: { trigger: "#timeline-wrapper", start: "top center", end: "bottom center", scrub: true }
-            });
-        }
-
-        // Floating Icons
-        gsap.utils.toArray('.floating-icon').forEach((icon, i) => {
-            gsap.to(icon, { y: "-10px", duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut", delay: i * 0.2, force3D: true });
-        });
-
-        // Tubelight Navbar
-        const navItems = document.querySelectorAll('.nav-item');
-        const lamp = document.getElementById('lamp');
-        const container = document.getElementById('nav-container');
-
-        function updateActiveState(activeElement) {
-            if (!activeElement || !container || !lamp) return;
-            const containerRect = container.getBoundingClientRect();
-            const itemRect = activeElement.getBoundingClientRect();
-            const leftPosition = itemRect.left - containerRect.left;
-            
-            lamp.style.transform = `translateX(${leftPosition}px)`;
-            lamp.style.width = `${itemRect.width}px`;
-
-            navItems.forEach(item => {
-                item.classList.remove('text-accent');
-                item.classList.add('text-secondary');
-            });
-
-            activeElement.classList.add('text-accent');
-            activeElement.classList.remove('text-secondary');
-        }
-
-        navItems.forEach(item => item.addEventListener('click', () => updateActiveState(item)));
-
-        const sections = document.querySelectorAll("section[id]");
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const currentId = entry.target.getAttribute("id");
-                    const activeLink = document.querySelector(`.nav-item[href="#${currentId}"]`);
-                    if (activeLink) updateActiveState(activeLink);
-                }
-            });
-        }, { root: null, rootMargin: "-20% 0px -70% 0px", threshold: 0 });
-
-        sections.forEach(sec => observer.observe(sec));
-        window.addEventListener('resize', () => {
-            const activeItem = document.querySelector('.nav-item.text-accent');
-            if (activeItem) updateActiveState(activeItem);
-        });
-
-        // Formulário Backend (Formspree)
-        const contactForm = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const btnText = submitBtn.querySelector('.btn-text');
-        const formFeedback = document.getElementById('form-feedback');
-
-        if (contactForm) {
-            contactForm.addEventListener('submit', async (e) => {
-                e.preventDefault(); 
-                
-                const name = document.getElementById('name').value.trim();
-                const email = document.getElementById('email').value.trim();
-                const message = document.getElementById('message').value.trim();
-
-                if (!name || !email || !message) {
-                    showFeedback('Por favor, preencha todos os campos.', 'text-red-500');
-                    return;
-                }
-
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    showFeedback('Por favor, insira um e-mail válido.', 'text-red-500');
-                    return;
-                }
-
-                const originalText = btnText.innerHTML;
-                btnText.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Enviando...';
-                submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
-                submitBtn.disabled = true;
-
-                try {
-                    const endpoint = 'https://formspree.io/f/mwvndlpa'; 
-
-                    const response = await fetch(endpoint, {
-                        method: 'POST',
-                        headers: {
-                            'Accept': 'application/json',
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({ name, email, message })
-                    });
-
-                    if (response.ok) {
-                        showFeedback('Mensagem enviada com sucesso! Retornarei em breve.', 'text-green-500');
-                        contactForm.reset(); 
-                    } else {
-                        throw new Error('Falha na resposta do servidor.');
-                    }
-                } catch (error) {
-                    console.error(error);
-                    showFeedback('Ocorreu um erro. Verifique a configuração ou tente via e-mail direto.', 'text-red-500');
-                } finally {
-                    btnText.innerHTML = originalText;
-                    submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
-                    submitBtn.disabled = false;
-                }
-            });
-        }
-
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-        function showFeedback(msg, colorClass) {
-            formFeedback.textContent = msg;
-            formFeedback.className = `text-sm font-medium text-center mt-4 ${colorClass}`;
-            formFeedback.classList.remove('hidden');
-            
-            setTimeout(() => {
-                formFeedback.classList.add('hidden');
-            }, 5000);
-        }
-
-    </script>
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('submit-btn');
+  const fb = document.getElementById('form-feedback');
+  const say = (msg, cls) => { fb.textContent = msg; fb.className = cls; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), message = form.elements.message.value.trim();
+    if (!name || !email || !message) return say('Preencha nome, e-mail e a mensagem.', 'err');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Confira o e-mail: o formato parece incorreto.', 'err');
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    try {
+      const r = await fetch('https://formspree.io/f/mwvndlpa', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, message }) });
+      if (!r.ok) throw new Error();
+      say('Mensagem enviada. Respondo em breve.', 'ok'); form.reset();
+    } catch { say('Não foi possível enviar agora. Use o WhatsApp ou o e-mail ao lado.', 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Enviar mensagem'; }
+  });
+</script>
 </body>
 </html>
