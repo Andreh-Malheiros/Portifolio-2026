@@ -176,12 +176,16 @@
         /* Media Queries */
         @media (max-width: 1024px) { main { padding-left: 20px; padding-right: 20px; } }
         @media (max-width: 768px) {
+            .fixed-bg-container { position: absolute; height: 100svh; }
+            .bg-image { background-size: auto 48svh; background-repeat: no-repeat; background-position: 77% 0; }
+            .bg-mobile-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,5,5,0) 0%, rgba(5,5,5,0) 28%, rgba(5,5,5,0.8) 44%, #050505 52%, #050505 100%); }
+            #home { min-height: auto; justify-content: flex-start; padding-top: 38svh; padding-bottom: 4rem; }
             .timeline-line-container { width: 1px; }
             .btn-shimmer.btn-lg { height: 50px; min-width: 100%; }
         }
         @media (max-width: 480px) {
             .timeline-item { padding-bottom: 2rem; }
-            .text-4xl, h1 { font-size: 2.5rem !important; line-height: 1.1; }
+            .text-4xl, h1 { font-size: 2.1rem !important; line-height: 1.12; }
         }
     </style>
 </head>
@@ -192,6 +196,7 @@
     <div class="fixed-bg-container">
         <div class="bg-image" id="bg-image"></div>
         <div class="bg-overlay" id="bg-overlay"></div>
+        <div class="bg-mobile-fade md:hidden"></div>
     </div>
 
     <nav class="fixed bottom-6 md:bottom-10 left-1/2 transform -translate-x-1/2 z-50 interactive-el font-poppins w-max max-w-[95vw]">
